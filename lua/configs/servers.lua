@@ -1,9 +1,15 @@
 return {
 	lua_ls = {
 		root_markers = {
-			".git",
-			".luarc.json",
-			"stylua.toml",
+			{ ".emmyrc.json", ".luarc.json", ".luarc.jsonc" },
+			{
+				".luacheckrc",
+				".stylua.toml",
+				"stylua.toml",
+				"selene.toml",
+				"selene.yml",
+			},
+			{ ".git" },
 		},
 		settings = {
 			Lua = {
@@ -29,7 +35,7 @@ return {
 
 	bashls = {
 		cmd = { "bash-language-server", "start" },
-		filetypes = { "sh" },
+		filetypes = { "bash", "sh" },
 	},
 
 	html = {},
@@ -72,9 +78,12 @@ return {
 	rust_analyzer = {
 		cmd = { "rust-analyzer" },
 		filetypes = { "rust" },
-		root_markers = {
-			"Cargo.toml",
-			"Cargo.lock",
+		settings = {
+			["rust-analyzer"] = {
+				check = {
+					command = "clippy",
+				},
+			},
 		},
 	},
 

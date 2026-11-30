@@ -1,7 +1,7 @@
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 
-require("vim._core.ui2").enable({})
+require("options")
 
 -- Instal plugin with vim.pack
 vim.pack.add({
@@ -23,15 +23,6 @@ vim.pack.add({
 -- Set default theme
 vim.cmd.colorscheme("yoruakari")
 
-require("lsp")
-require("options")
-require("autocmds")
-require("commands")
-require("keymaps")
-require("runners")
-require("statusline")
-require("tabline")
-
 -- Configure plugins
 require("plugins.oil")
 require("plugins.treesitter")
@@ -42,3 +33,11 @@ require("plugins.gitsigns")
 require("plugins.mini")
 require("plugins.diffview")
 require("plugins.neogit")
+
+require("lsp")
+require("autocmds")
+require("commands")
+require("keymaps")
+require("runners")
+require("statusline")
+require("tabline")

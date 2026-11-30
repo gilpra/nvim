@@ -19,6 +19,10 @@ local function setup_keymaps()
 			local client = vim.lsp.get_client_by_id(args.data.client_id)
 			local bufnr = args.buf
 
+			if not client then
+				return
+			end
+
 			local function map(lhs, rhs, desc)
 				vim.keymap.set("n", lhs, rhs, {
 					buffer = bufnr,
@@ -26,26 +30,77 @@ local function setup_keymaps()
 				})
 			end
 
-			map("gd", vim.lsp.buf.definition, "Go to definition")
-			map("gD", vim.lsp.buf.declaration, "Go to declaration")
-			map("gr", vim.lsp.buf.references, "Go to references")
-			map("gi", vim.lsp.buf.implementation, "Go to implementation")
+			local mappings = {
+				{
+					method = "textDocument/definition",
+					lhs = "gd",
+					rhs = vim.lsp.buf.definition,
+					desc = "Go to definition",
+				},
+				{
+					method = "textDocument/declaration",
+					lhs = "gD",
+					rhs = vim.lsp.buf.declaration,
+					desc = "Go to declaration",
+				},
+				{
+					method = "textDocument/references",
+					lhs = "gr",
+					rhs = vim.lsp.buf.references,
+					desc = "Go to references",
+				},
+				{
+					method = "textDocument/implementation",
+					lhs = "gi",
+					rhs = vim.lsp.buf.implementation,
+					desc = "Go to implementation",
+				},
+				{
+					method = "textDocument/hover",
+					lhs = "K",
+					rhs = vim.lsp.buf.hover,
+					desc = "Hover docs",
+				},
+				{
+					method = "textDocument/rename",
+					lhs = "<leader>rn",
+					rhs = vim.lsp.buf.rename,
+					desc = "Rename",
+				},
+				{
+					method = "textDocument/codeAction",
+					lhs = "<leader>ca",
+					rhs = vim.lsp.buf.code_action,
+					desc = "Code action",
+				},
+				{
+					method = "textDocument/documentSymbol",
+					lhs = "<leader>ds",
+					rhs = vim.lsp.buf.document_symbol,
+					desc = "Document symbols",
+				},
+			}
 
-			map("K", vim.lsp.buf.hover, "Hover docs")
-			map("<leader>rn", vim.lsp.buf.rename, "Rename")
-			map("<leader>ca", vim.lsp.buf.code_action, "Code action")
-			map("<leader>ds", vim.lsp.buf.document_symbol, "Document symbols")
-			map("<leader>e", vim.diagnostic.open_float, "Show diagnostic")
+			for _, item in ipairs(mappings) do
+				if client:supports_method(item.method, bufnr) then
+					map(item.lhs, item.rhs, item.desc)
+				end
+			end
 
-			map("]d", function()
-				vim.diagnostic.jump({ count = 1, float = true })
-			end, "Next diagnostic")
+			-- Diagnostic mappings only for actual language servers.
+			if client.name ~= "mini.snippets" then
+				map("<leader>e", vim.diagnostic.open_float, "Show diagnostic")
 
-			map("[d", function()
-				vim.diagnostic.jump({ count = -1, float = true })
-			end, "Previous diagnostic")
+				map("]d", function()
+					vim.diagnostic.jump({ count = 1, float = true })
+				end, "Next diagnostic")
 
-			if client and client:supports_method("textDocument/semanticTokens") then
+				map("[d", function()
+					vim.diagnostic.jump({ count = -1, float = true })
+				end, "Previous diagnostic")
+			end
+
+			if client:supports_method("textDocument/semanticTokens", bufnr) then
 				client.server_capabilities.semanticTokensProvider = nil
 			end
 		end,

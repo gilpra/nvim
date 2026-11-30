@@ -204,3 +204,15 @@ api.nvim_create_user_command("Compile", compile_current_file, {
 	desc = "Compile and run current file",
 	force = true,
 })
+
+api.nvim_create_user_command("RunnerStop", function()
+	if not runner.job then
+		notify("No active runner process.")
+		return
+	end
+
+	stop_runner()
+	notify("Runner stop requested.")
+end, {
+	desc = "Stop current runner process",
+})

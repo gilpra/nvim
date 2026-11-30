@@ -5,4 +5,4 @@ require("diffview").setup({
 })
 
 -- Keymap
-vim.keymap.set("n", "zz", "<cmd>DiffviewClose<cr>", { desc = "Close Diffview" })
+vim.keymap.set("n", "<leader>gD", "<cmd>DiffviewClose<cr>", { desc = "Close Diffview" })

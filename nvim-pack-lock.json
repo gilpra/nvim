@@ -1,10 +1,5 @@
 {
   "plugins": {
-    "blink.cmp": {
-      "rev": "e0d51adba95174760e2e1454fe39543d96194118",
-      "src": "https://github.com/saghen/blink.cmp",
-      "version": "'v1'"
-    },
     "conform.nvim": {
       "rev": "016802de402556da54c36bd7359b441266b01cdd",
       "src": "https://github.com/stevearc/conform.nvim"

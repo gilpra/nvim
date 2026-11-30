@@ -6,6 +6,7 @@ local function render()
 		if vim.bo[bufnr].buflisted then
 			local name = vim.fn.fnamemodify(vim.api.nvim_buf_get_name(bufnr), ":t")
 			name = name ~= "" and name or "[No Name]"
+			name = name:gsub("%%", "%%%%")
 
 			local highlight = bufnr == current and "%#TabLineSel#" or "%#TabLine#"
 

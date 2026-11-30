@@ -55,8 +55,8 @@ end, { desc = "Remove inactive plugins" })
 
 -- Update all plugin
 command("PackUpdate", function()
-	vim.pack.update(nil, { force = true })
-end, { desc = "Update all plugin" })
+	vim.pack.update()
+end, { desc = "Review and update plugins" })
 
 -- Replace visual selection throughout the current file.
 command("ReplaceSelection", function()
