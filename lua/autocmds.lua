@@ -1,17 +1,6 @@
 local augroup = vim.api.nvim_create_augroup("UserConfig", { clear = true })
 local autocmd = vim.api.nvim_create_autocmd
 
--- Start Treesitter only for normal file buffers.
-autocmd("FileType", {
-	group = augroup,
-	pattern = require("configs.ts-lang"),
-	callback = function(args)
-		if vim.bo[args.buf].buftype == "" then
-			pcall(vim.treesitter.start, args.buf)
-		end
-	end,
-})
-
 -- Highlight yanked text.
 autocmd("TextYankPost", {
 	group = augroup,

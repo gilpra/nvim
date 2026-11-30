@@ -8,6 +8,26 @@ require("tree-sitter-manager").setup({
 		"vim",
 		"vimdoc",
 	},
+
 	ensure_installed = require("configs.ts-lang"),
-	highlight = {},
+
+	highlight = {
+		"bash",
+		"c",
+		"cpp",
+		"css",
+		"html",
+		"javascript",
+		"json",
+		"lua",
+		"markdown",
+		"python",
+		"query",
+		"rust",
+		"tsx",
+		"typescript",
+		"vim",
+		"vimdoc",
+		"java",
+	},
 })
