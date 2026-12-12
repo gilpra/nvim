@@ -8,7 +8,6 @@ return {
 	"css-lsp",
 	"tsc",
 	"pyright",
-	"jdtls",
 
 	-- Formatters
 	"stylua",
