@@ -47,8 +47,9 @@ autocmd("TermClose", {
 -- Disable automatic comment continuation.
 autocmd("FileType", {
 	group = augroup,
+	desc = "Disable automatic comment continuation",
 	callback = function()
-		vim.opt_local.formatoptions:remove({ "c", "r", "o" })
+		vim.opt_local.formatoptions:remove("cro")
 	end,
 })
 

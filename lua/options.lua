@@ -1,4 +1,4 @@
-local o = vim.opt
+local o = vim.o
 
 -- UI
 o.laststatus = 3
